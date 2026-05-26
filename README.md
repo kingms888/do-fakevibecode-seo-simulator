@@ -1,0 +1,1 @@
+# do-fakevibecode-seo-simulator
