@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>FakeVibeCode SEO Simulator • productivity theater for devs</title>
+  <meta name="description" content="Realistic fake coding terminal for screen shares & demos. Claude Code, Codex CLI vibe — zero functionality, maximum professionalism.">
+  <meta name="keywords" content="fake coding terminal, vibecoding simulator, Claude Code fake, Codex CLI simulator, productivity theater tool, screen share coding fake">
+  <meta name="author" content="FakeVibeCode">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="FakeVibeCode SEO Simulator">
+  <meta property="og:description" content="Look busy, ship nothing. The ultimate productivity theater terminal for screen shares.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fakevibecode.dev">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0e14;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #e3e6ea;
+    }
+
+    .app-wrapper {
+      max-width: 900px;
+      width: 100%;
+      background: #131820;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      padding: 1.8rem 1.5rem 1.8rem 1.5rem;
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .subhead {
+      color: #8e95a2;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+      border-left: 2px solid #2f3a4a;
+      padding-left: 0.8rem;
+    }
+
+    .terminal-box {
+      background: #0a0d12;
+      border-radius: 1.2rem;
+      margin: 1.5rem 0 1.2rem 0;
+      padding: 1.2rem 1rem;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      box-shadow: inset 0 0 0 1px #2a3342, 0 8px 12px rgba(0,0,0,0.5);
+      min-height: 280px;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #cbd5e1;
+      transition: background 0.2s;
+      scrollbar-width: thin;
+      scrollbar-color: #2f3a4a #0a0d12;
+    }
+
+    .terminal-box::-webkit-scrollbar {
+      width: 5px;
+    }
+    .terminal-box::-webkit-scrollbar-track {
+      background: #0a0d12;
+    }
+    .terminal-box::-webkit-scrollbar-thumb {
+      background: #2f3a4a;
+      border-radius: 20px;
+    }
+
+    .cursor-line {
+      display: inline-block;
+      background: #b9c9e0;
+      width: 0.6em;
+      height: 1.1em;
+      vertical-align: text-bottom;
+      margin-left: 0.15em;
+      animation: pulse 1.1s step-end infinite;
+      border-radius: 1px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 0.8rem;
+      margin: 1rem 0 0.8rem 0;
+      align-items: center;
+    }
+
+    .btn {
+      background: #1f2937;
+      border: none;
+      color: #e0e7ef;
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #2f3a4a;
+    }
+
+    .btn-primary {
+      background: #2b4b6e;
+      border-color: #3d6a97;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #35648a;
+    }
+
+    .btn:hover {
+      background: #2b3648;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-sm {
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      background: #1e2a3a;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      color: #9aa9bb;
+      letter-spacing: 0.02em;
+    }
+
+    .ad-placeholder {
+      background: #1b2330;
+      border-radius: 1.5rem;
+      padding: 0.9rem 1.2rem;
+      margin: 1.5rem 0 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px dashed #314159;
+      font-size: 0.85rem;
+    }
+
+    .ad-text {
+      color: #a6b3cc;
+    }
+
+    .ad-link {
+      color: #7f9fcf;
+      text-decoration: none;
+      border-bottom: 1px dotted #3d5a7a;
+    }
+
+    .affiliate-resource {
+      background: #10161f;
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0 0.8rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      border-left: 4px solid #3b6a97;
+    }
+
+    .affiliate-resource span {
+      font-size: 0.9rem;
+    }
+
+    .affiliate-resource a {
+      color: #aac3e6;
+      text-decoration: none;
+      font-weight: 500;
+      background: #1f2c3e;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      border: 1px solid #314a66;
+    }
+
+    .privacy-note {
+      font-size: 0.7rem;
+      color: #6f7b8c;
+      background: #0e141e;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      margin-top: 1rem;
+      display: inline-block;
+      border: 1px solid #202b3b;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+
+    .status-led {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #3c8d4f;
+      border-radius: 50%;
+      margin-right: 0.3rem;
+      box-shadow: 0 0 6px #3c8d4f77;
+    }
+
+    @media (max-width: 480px) {
+      .app-wrapper {
+        padding: 1.2rem 0.8rem;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      .terminal-box {
+        font-size: 0.75rem;
+        min-height: 200px;
+        padding: 0.8rem;
+      }
+      .btn {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <header>
+    <h1>
+      <span>⌨️ FakeVibeCode</span>
+      <span class="badge">v1.0 · SEO theater</span>
+    </h1>
+    <div class="subhead">Claude Code · Codex CLI · vibe mode — zero function, full conviction</div>
+  </header>
+
+  <!-- TERMINAL CORE -->
+  <div id="terminal" class="terminal-box" aria-label="Fake coding terminal output" role="log">
+    <span class="prompt">$</span> <span class="cmd">npx create-vibe-app --prod</span>
+    <span class="cursor-line"></span>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <button class="btn btn-primary" id="runCmdBtn" aria-label="Run fake command">▶ Run command</button>
+    <button class="btn" id="insertRandomBtn" aria-label="Insert random log line">🌀 Random log</button>
+    <button class="btn" id="clearTerminalBtn" aria-label="Clear terminal">✕ Clear</button>
+    <span style="margin-left: auto; font-size:0.75rem; color:#6a7a8e;" id="lineCounter">~ 12 lines</span>
+  </div>
+
+  <!-- AD PLACEHOLDER (visible, tasteful) -->
+  <div class="ad-placeholder">
+    <span class="ad-text">📢 <strong>sponsor</strong> · Ship less, impress more — <a class="ad-link" href="#" onclick="reportEvent('ad_click', {ad:'sponsor_placeholder'}); return false;">VibeDesk™</a> premium cursor themes</span>
+    <span class="badge" style="background:#1f2f44;">ad</span>
+  </div>
+
+  <!-- AFFILIATE / RESOURCE PLACEHOLDER -->
+  <div class="affiliate-resource">
+    <span>🔗 <strong>Pro tip:</strong> pair with <em>“Busy Coder”</em> window manager skin</span>
+    <a href="#" onclick="reportEvent('affiliate_click', {resource:'busy_coder_skin'}); return false;">Get 10% off →</a>
+  </div>
+
+  <!-- PRIVACY NOTE + METRICS FOOTER -->
+  <div class="footer-meta">
+    <div class="privacy-note">
+      <span class="status-led"></span> Events may be counted anonymously for product improvement.
+    </div>
+    <div style="font-size:0.7rem; color:#4f5d70;">
+      <span id="metricIndicator">📡 metrics idle</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ---------- CONFIG ----------
+    const ENDPOINT_CONFIG = window.ORGANISM_METRICS_ENDPOINT || null;  // only if set
+
+    // ---------- FAKE DATA ----------
+    const fakeCommands = [
+      'npm run dev -- --vibe=maximum',
+      'claude code --style prod',
+      'codex --generate "auth middleware"',
+      'npx tsx watch src/server.ts',
+      'pnpm dlx shadcn@latest add button',
+      'cargo build --release 2>&1 | tail -5',
+      'git push origin main --force-with-lease',
+      'curl -s https://api.vibecode.io/health | jq .',
+      'docker compose up -d --wait',
+      'kubectl get pods --namespace=prod',
+      'terraform plan -out=tfplan',
+      'sudo systemctl restart vibe-engine',
+      'make test-coverage | grep FAIL',
+      'node --experimental-loader ts-node/esm index.ts',
+      'bun run src/agent.ts --think',
+      'poetry run uvicorn main:app --reload',
+      'npx prisma migrate deploy',
+      'rails s -p 3000 -b 0.0.0.0',
+    ];
+
+    const fakeLogs = [
+      '✓ Compiled successfully in 2.3s',
+      'ℹ Vite v5.4.2 dev server ready',
+      '▲ [WARN] deprecated feature used in layout.tsx:12',
+      '⚡ Fast Refresh: updated 3 modules',
+      '✓ 3 tests passed, 1 skipped',
+      '◉ Build optimized (1.2 MB gzipped)',
+      '✓ Prisma model User synced',
+      '◉ Generated SQL migration "add_vibe_score"',
+      '⚠ ESLint: 2 warnings (no-var, prefer-const)',
+      '✓ Deploy preview ready: https://preview--vibeapp.vercel.app',
+      '◉ Lambda cold start: 487ms',
+      '✓ Webhook delivered (200)',
+      '◉ Cache TTL refreshed for 12 keys',
+      '✓ Storybook build finished (7.2.0)',
+      '▲ [DEP0148] DeprecationWarning: use --experimental-loader',
+      '✓ Sentry release 24.10.1 uploaded',
+      '◉ Heap used: 34.7 MB / 128 MB',
+      '✓ GraphQL schema updated (typeDefs: 42)',
+      '◉ Playwright: 6 passed, 0 failed',
+      '✓ GitHub Actions: workflow “deploy” succeeded',
+    ];
+
+    // ---------- DOM refs ----------
+    const terminalEl = document.getElementById('terminal');
+    const runBtn = document.getElementById('runCmdBtn');
+    const randomBtn = document.getElementById('insertRandomBtn');
+    const clearBtn = document.getElementById('clearTerminalBtn');
+    const lineCounter = document.getElementById('lineCounter');
+
+    // ---------- helpers ----------
+    function getTerminalLines() {
+      // returns array of text content (approximate, but works)
+      const raw = terminalEl.innerText || terminalEl.textContent || '';
+      return raw.split('\n').filter(l => l.trim() !== '');
+    }
+
+    function updateLineCounter() {
+      const lines = getTerminalLines();
+      lineCounter.textContent = `~ ${lines.length} line${lines.length !== 1 ? 's' : ''}`;
+    }
+
+    // ---------- core: append content ----------
+    function appendToTerminal(text, isCommand = false) {
+      // remove cursor if present (we'll re-add)
+      const cursorSpan = terminalEl.querySelector('.cursor-line');
+      if (cursorSpan) cursorSpan.remove();
+
+      // build new line
+      const lineDiv = document.createElement('div');
+      lineDiv.style.display = 'block';
+      lineDiv.style.lineHeight = '1.5';
+
+      if (isCommand) {
+        lineDiv.innerHTML = `<span style="color:#7f9fcf;">$</span> <span style="color:#e8eef5;">${escapeHtml(text)}</span>`;
+      } else {
+        // log line: dim
+        lineDiv.innerHTML = `<span style="color:#a0b3cc;">${escapeHtml(text)}</span>`;
+      }
+
+      terminalEl.appendChild(lineDiv);
+
+      // re-attach cursor line (prompt + cursor)
+      const cursorLine = document.createElement('span');
+      cursorLine.innerHTML = `<span style="color:#7f9fcf;">$</span> <span style="color:#b9c9e0;">_</span><span class="cursor-line"></span>`;
+      terminalEl.appendChild(cursorLine);
+
+      // scroll to bottom
+      terminalEl.scrollTop = terminalEl.scrollHeight;
+      updateLineCounter();
+
+      // report event (anonymized)
+      reportEvent('terminal_append', { type: isCommand ? 'command' : 'log', length: text.length });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ---------- actions ----------
+    function runFakeCommand() {
+      const cmd = fakeCommands[Math.floor(Math.random() * fakeCommands.length)];
+      appendToTerminal(cmd, true);
+      // after a short delay, maybe add a log line (realistic)
+      setTimeout(() => {
+        if (Math.random() > 0.3) {
+          const log = fakeLogs[Math.floor(Math.random() * fakeLogs.length)];
+          appendToTerminal(log, false);
+        }
+      }, 200 + Math.random() * 300);
+    }
+
+    function insertRandomLog() {
+      const log = fakeLogs[Math.floor(Math.random() * fakeLogs.length)];
+      appendToTerminal(log, false);
+    }
+
+    function clearTerminal() {
+      // keep one prompt line
+      terminalEl.innerHTML = `<span style="color:#7f9fcf;">$</span> <span style="color:#b9c9e0;">_</span><span class="cursor-line"></span>`;
+      updateLineCounter();
+      reportEvent('terminal_clear', {});
+    }
+
+    // ---------- reporting: safe, only if endpoint configured ----------
+    window.reportEvent = function reportEvent(name, payload = {}) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 5) {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload, ts: Date.now() });
+          fetch(window.ORGANISM_METRICS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            mode: 'no-cors' // anonymous, fire-and-forget
+          }).catch(() => {});
+          // update indicator
+          const indicator = document.getElementById('metricIndicator');
+          if (indicator) indicator.textContent = `📡 event "${name}" sent`;
+        } catch (_) { /* silent */ }
+      } else {
+        // no endpoint configured: show status
+        const indicator = document.getElementById('metricIndicator');
+        if (indicator) indicator.textContent = `📡 endpoint not configured`;
+      }
+    };
+
+    // ---------- init: populate with some lines ----------
+    function initialFill() {
+      terminalEl.innerHTML = ''; 
+      const lines = [
+        { text: 'npx create-vibe-app --prod', cmd: true },
+        { text: '✓ Installing dependencies...', cmd: false },
+        { text: '✓ Vibe stack ready (React, Tailwind, Prisma)', cmd: false },
+        { text: '◉ Dev server starting on http://localhost:5173', cmd: false },
+        { text: '▲ [WARN] no vibe.config.ts found, using defaults', cmd: false },
+      ];
+      lines.forEach(l => {
+        const div = document.createElement('div');
+        if (l.cmd) {
+          div.innerHTML = `<span style="color:#7f9fcf;">$</span> <span style="color:#e8eef5;">${escapeHtml(l.text)}</span>`;
+        } else {
+          div.innerHTML = `<span style="color:#a0b3cc;">${escapeHtml(l.text)}</span>`;
+        }
+        terminalEl.appendChild(div);
+      });
+      // cursor
+      const cursorLine = document.createElement('span');
+      cursorLine.innerHTML = `<span style="color:#7f9fcf;">$</span> <span style="color:#b9c9e0;">_</span><span class="cursor-line"></span>`;
+      terminalEl.appendChild(cursorLine);
+      updateLineCounter();
+    }
+
+    initialFill();
+
+    // ---------- event listeners ----------
+    runBtn.addEventListener('click', function() {
+      runFakeCommand();
+      reportEvent('run_command_click', {});
+    });
+
+    randomBtn.addEventListener('click', function() {
+      insertRandomLog();
+      reportEvent('random_log_click', {});
+    });
+
+    clearBtn.addEventListener('click', function() {
+      clearTerminal();
+    });
+
+    // extra: click on terminal can also run command (double-click)
+    terminalEl.addEventListener('dblclick', function(e) {
+      runFakeCommand();
+      reportEvent('terminal_dblclick', {});
+    });
+
+    // ---------- report page view (anonymized) ----------
+    reportEvent('page_view', { page: 'FakeVibeCode Simulator' });
+
+    // expose endpoint config in console for transparency
+    console.log('[FakeVibeCode] ORGANISM_METRICS_ENDPOINT:', window.ORGANISM_METRICS_ENDPOINT || 'not set');
+  })();
+</script>
+
+<!-- privacy note already visible in footer, but also explicit -->
+<noscript>
+  <div style="background:#1a1f2a; padding:0.5rem; text-align:center; border-radius:30px; color:#9aa9bb; font-size:0.7rem;">
+    ⚡ FakeVibeCode works best with JavaScript enabled. Anonymous events may be counted.
+  </div>
+</noscript>
+</body>
+</html>
